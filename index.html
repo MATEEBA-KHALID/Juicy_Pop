@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juicy Pop | Fresh Juice Shop</title>
+
+  <!-- Bootstrap 5 + Bootstrap Icons + Google Fonts (all from CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar navbar-expand-lg fixed-top juice-nav" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#hero">🍹 Juicy<span>Pop</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <i class="bi bi-list text-white fs-1"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu &amp; Prices</a></li>
+          <li class="nav-item">
+            <button class="btn btn-light cart-btn position-relative" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+              <i class="bi bi-bag-heart-fill"></i> Cart
+              <span class="badge rounded-pill cart-badge" id="cartBadge">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="floaters" id="floaters"></div>
+    <div class="big-bg-text" id="bigText">ORANGE</div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+
+        <!-- Text side -->
+        <div class="col-lg-6 order-2 order-lg-1 text-center text-lg-start hero-text">
+          <span class="flavour-count" id="flavourCount">Flavour 1 / 7</span>
+          <h1 class="flavour-name" id="flavourName">Orange Burst</h1>
+          <p class="flavour-tagline" id="flavourTagline">Sunshine squeezed into a glass.</p>
+          <div class="hero-price" id="heroPrice">Rs 350</div>
+
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mt-3">
+            <button class="btn btn-light btn-lg hero-btn" id="heroAddBtn"><i class="bi bi-bag-plus-fill"></i> Add to Cart</button>
+            <a href="#menu" class="btn btn-outline-light btn-lg hero-btn">See Menu</a>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mt-4 justify-content-center justify-content-lg-start">
+            <button class="arrow-btn" id="prevBtn" aria-label="Previous flavour"><i class="bi bi-chevron-left"></i></button>
+            <div class="dots" id="dots"></div>
+            <button class="arrow-btn" id="nextBtn" aria-label="Next flavour"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Glass side -->
+        <div class="col-lg-6 order-1 order-lg-2">
+          <div class="glass-stage" id="glassStage">
+            <div class="glass-wrap" id="glassWrap">
+              <div class="glass-float">
+                <span class="garnish" id="garnish">🍊</span>
+
+                <svg class="glass-svg" viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <clipPath id="glassClip">
+                      <path d="M60 70 L240 70 L224 380 Q222 400 202 400 L98 400 Q78 400 76 380 Z" />
+                    </clipPath>
+                    <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".35" />
+                      <stop offset=".5" stop-color="#fff" stop-opacity=".05" />
+                      <stop offset="1" stop-color="#fff" stop-opacity=".25" />
+                    </linearGradient>
+                    <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#000" stop-opacity="0" />
+                      <stop offset="1" stop-color="#000" stop-opacity=".28" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Everything inside the glass shape -->
+                  <g clip-path="url(#glassClip)">
+                    <g class="juice-fill">
+                      <g transform="translate(0,125)">
+                        <!-- back wave (lighter) -->
+                        <g class="wave wave-back"><path class="juice-light" d="M0 0 Q37.5 -16 75 0 T150 0 T225 0 T300 0 T375 0 T450 0 T525 0 T600 0 V460 H0 Z" /></g>
+                        <!-- front wave -->
+                        <g class="wave wave-front"><path class="juice-main" d="M0 6 Q37.5 -10 75 6 T150 6 T225 6 T300 6 T375 6 T450 6 T525 6 T600 6 V460 H0 Z" /></g>
+                        <rect x="0" y="0" width="300" height="320" fill="url(#depth)" />
+
+                        <!-- Ice cubes: outer g = drop animation, inner g = floating bob -->
+                        <g class="ice-drop" style="--d:.15s"><g class="ice-bob" style="--b:3.2s"><rect x="88" y="-30" width="52" height="52" rx="10" transform="rotate(-14 114 -4)" class="ice" /></g></g>
+                        <g class="ice-drop" style="--d:.3s"><g class="ice-bob" style="--b:4s"><rect x="150" y="-18" width="48" height="48" rx="10" transform="rotate(16 174 6)" class="ice" /></g></g>
+                        <g class="ice-drop" style="--d:.45s"><g class="ice-bob" style="--b:3.6s"><rect x="112" y="40" width="46" height="46" rx="10" transform="rotate(8 135 63)" class="ice" /></g></g>
+                        <g class="ice-drop" style="--d:.6s"><g class="ice-bob" style="--b:4.4s"><rect x="164" y="70" width="42" height="42" rx="9" transform="rotate(-20 185 91)" class="ice" /></g></g>
+
+                        <!-- Bubbles -->
+                        <circle class="bubble" cx="100" cy="260" r="5" style="--t:3s;--x:8px" />
+                        <circle class="bubble" cx="140" cy="280" r="4" style="--t:4s;--x:-10px;animation-delay:1s" />
+                        <circle class="bubble" cx="180" cy="250" r="6" style="--t:3.5s;--x:12px;animation-delay:.5s" />
+                        <circle class="bubble" cx="120" cy="230" r="3" style="--t:2.8s;--x:-6px;animation-delay:1.6s" />
+                        <circle class="bubble" cx="195" cy="285" r="4" style="--t:4.2s;--x:6px;animation-delay:2s" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Straw -->
+                  <g class="straw">
+                    <rect x="172" y="-10" width="14" height="300" rx="7" transform="rotate(12 179 140)" class="straw-body" />
+                    <rect x="177" y="-10" width="4" height="300" rx="2" transform="rotate(12 179 140)" fill="#fff" opacity=".55" />
+                  </g>
+
+                  <!-- Glass outline & highlights -->
+                  <path d="M60 70 L240 70 L224 380 Q222 400 202 400 L98 400 Q78 400 76 380 Z" fill="url(#glassShine)" stroke="rgba(255,255,255,.85)" stroke-width="4" />
+                  <ellipse cx="150" cy="70" rx="90" ry="10" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="3" />
+                  <path d="M82 100 L92 360" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round" />
+                  <path d="M214 110 L208 200" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round" />
+                  <ellipse cx="150" cy="415" rx="80" ry="10" fill="rgba(0,0,0,.2)" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tap-hint"><i class="bi bi-hand-index-thumb-fill"></i> Click anywhere to change flavour</div>
+  </header>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal">
+          <div class="about-visual">
+            <span class="fruit f1">🍊</span><span class="fruit f2">🍓</span><span class="fruit f3">🍉</span>
+            <span class="fruit f4">🥭</span><span class="fruit f5">🥝</span><span class="fruit f6">🫐</span><span class="fruit f7">🍇</span>
+            <div class="about-center">100%<small>fresh &amp; natural</small></div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title">We squeeze happiness, one glass at a time</h2>
+          <p class="text-muted">
+            Juicy Pop started with a simple idea: juice should taste like the fruit it came from.
+            Every morning we pick the ripest fruits, press them fresh, and serve them over crushed ice.
+            No artificial colours, no concentrates, no shortcuts.
+          </p>
+          <div class="row g-3 mt-3">
+            <div class="col-sm-4"><div class="feature"><i class="bi bi-droplet-half"></i><h6>Cold Pressed</h6><p>Fresh every morning.</p></div></div>
+            <div class="col-sm-4"><div class="feature"><i class="bi bi-leaf-fill"></i><h6>All Natural</h6><p>No added colours.</p></div></div>
+            <div class="col-sm-4"><div class="feature"><i class="bi bi-scooter"></i><h6>Fast Delivery</h6><p>At your door in minutes.</p></div></div>
+          </div>
+          <div class="row text-center mt-4 stats">
+            <div class="col-4"><div class="stat-num" data-count="7">0</div><small>Flavours</small></div>
+            <div class="col-4"><div class="stat-num" data-count="5000" data-plus="1">0</div><small>Happy Customers</small></div>
+            <div class="col-4"><div class="stat-num" data-count="15">0</div><small>Min Delivery</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENU / PRICES ===================== -->
+  <section class="section menu" id="menu">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-tag">Our Menu</span>
+        <h2 class="section-title">Pick your flavour</h2>
+        <p class="text-muted">Every glass is 350 ml of fresh juice over ice. Add your favourites to the cart!</p>
+      </div>
+      <div class="row g-4" id="menuGrid"><!-- cards are created by script.js --></div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer text-center">
+    <div class="container">
+      <div class="brand mb-2">🍹 Juicy<span>Pop</span></div>
+      <p class="mb-1">Open daily 9:00 AM – 11:00 PM</p>
+      <small>&copy; 2026 Juicy Pop. Made with fruit &amp; love.</small>
+    </div>
+  </footer>
+
+  <!-- ===================== CART (Bootstrap Offcanvas) ===================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title brand"><i class="bi bi-bag-heart-fill"></i> Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="flex-grow-1"></div>
+      <div class="cart-footer">
+        <div class="d-flex justify-content-between"><span>Subtotal</span><strong id="cartSubtotal">Rs 0</strong></div>
+        <div class="d-flex justify-content-between"><span>Delivery</span><strong id="cartDelivery">Rs 0</strong></div>
+        <hr />
+        <div class="d-flex justify-content-between fs-5"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+        <button class="btn btn-juice w-100 mt-3" id="placeOrderBtn" disabled>
+          <i class="bi bi-check2-circle"></i> Place Order
+        </button>
+        <button class="btn btn-link text-muted w-100 mt-1" id="clearCartBtn">Clear cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CHECKOUT MODAL ===================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title brand">Complete your order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body" id="checkoutBody">
+          <div class="row g-4">
+            <div class="col-md-7">
+              <form id="checkoutForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="custName">Full name</label>
+                  <input type="text" class="form-control" id="custName" required minlength="3" placeholder="Your name" />
+                  <div class="invalid-feedback">Please enter your name (min 3 letters).</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="custPhone">Phone number</label>
+                  <input type="tel" class="form-control" id="custPhone" required pattern="[0-9+\- ]{10,15}" placeholder="03xx xxxxxxx" />
+                  <div class="invalid-feedback">Enter a valid phone number.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="custAddress">Delivery address</label>
+                  <textarea class="form-control" id="custAddress" rows="2" required minlength="8" placeholder="House, street, area"></textarea>
+                  <div class="invalid-feedback">Please enter your full address.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="custPay">Payment method</label>
+                  <select class="form-select" id="custPay" required>
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="Card on Delivery">Card on Delivery</option>
+                    <option value="Easypaisa / JazzCash">Easypaisa / JazzCash</option>
+                  </select>
+                </div>
+                <button class="btn btn-juice w-100" type="submit"><i class="bi bi-bag-check-fill"></i> Confirm Order</button>
+              </form>
+            </div>
+            <div class="col-md-5">
+              <div class="summary-box">
+                <h6>Order summary</h6>
+                <div id="checkoutSummary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shown after the order is confirmed -->
+        <div class="modal-body text-center d-none" id="orderSuccess">
+          <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+          <h3 class="brand mt-3">Order placed! 🎉</h3>
+          <p class="mb-1">Thank you, <strong id="successName"></strong>.</p>
+          <p class="text-muted">Order <strong id="successId"></strong> will reach you in about 15–25 minutes.</p>
+          <button class="btn btn-juice px-5" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast (small "added to cart" message) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body" id="toastBody">Added to cart</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* ---------- 1. VARIABLES & BASE ---------- */
+
+/* @property lets the browser ANIMATE these colour variables.
+   When JavaScript changes them, the background and juice colour
+   fade smoothly instead of snapping. */
+@property --bg1   { syntax: '<color>'; inherits: true; initial-value: #ffb02e; }
+@property --bg2   { syntax: '<color>'; inherits: true; initial-value: #ff6a00; }
+@property --juice { syntax: '<color>'; inherits: true; initial-value: #ffa51f; }
+@property --juice2{ syntax: '<color>'; inherits: true; initial-value: #e66a00; }
+
+:root {
+  --ink: #2a1740;
+  --cream: #fff8f0;
+  --accent: #ff5e62;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
+h1, h2, h3, h4, h5, .brand { font-family: 'Fredoka', sans-serif; }
+
+.section { padding: 100px 0; }
+.section-tag {
+  display: inline-block; padding: 6px 18px; border-radius: 50px;
+  background: rgba(255, 94, 98, .12); color: var(--accent);
+  font-weight: 600; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase;
+}
+.section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin: 14px 0; }
+
+.btn-juice {
+  background: linear-gradient(135deg, #ff7e5f, #ff3e7f); color: #fff; border: 0;
+  border-radius: 50px; padding: 12px 28px; font-weight: 600;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-juice:hover:not(:disabled) { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255, 62, 127, .4); }
+.btn-juice:disabled { opacity: .5; }
+
+/* Scroll reveal (class "show" is added by JS) */
+.reveal { opacity: 0; transform: translateY(40px); transition: all .8s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* ---------- 2. NAVBAR ---------- */
+.juice-nav { padding: 14px 0; transition: background .3s, padding .3s, box-shadow .3s; }
+.juice-nav.scrolled { background: rgba(42, 23, 64, .92); backdrop-filter: blur(10px); padding: 8px 0; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
+.brand { color: #fff !important; font-size: 1.7rem; font-weight: 700; }
+.brand span { color: #ffe066; }
+.juice-nav .nav-link { color: #fff; font-weight: 500; position: relative; }
+.juice-nav .nav-link::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
+  background: #fff; transform: scaleX(0); transition: transform .3s;
+}
+.juice-nav .nav-link:hover::after { transform: scaleX(1); }
+.cart-btn { border-radius: 50px; font-weight: 600; }
+.cart-badge { position: absolute; top: -6px; right: -6px; background: var(--accent); color: #fff; }
+.cart-badge.bump { animation: bump .4s; }
+@keyframes bump { 50% { transform: scale(1.6); } }
+@media (max-width: 991px) {
+  .juice-nav .navbar-collapse { background: rgba(42, 23, 64, .95); border-radius: 16px; padding: 14px; margin-top: 10px; }
+}
+
+/* ---------- 3. HERO ---------- */
+.hero {
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center; color: #fff; cursor: pointer; user-select: none;
+  padding: 110px 0 70px;
+  /* Colours come from variables so JS only has to change the variables */
+  background: radial-gradient(circle at 70% 40%, var(--bg1), var(--bg2) 80%);
+  /* This makes the colour variables fade over 0.9 seconds */
+  transition: --bg1 .9s ease, --bg2 .9s ease, --juice .9s ease, --juice2 .9s ease;
+}
+
+/* Morphing blobs in the background */
+.blob { position: absolute; background: rgba(255, 255, 255, .12); filter: blur(2px); animation: morph 12s ease-in-out infinite; }
+.blob-1 { width: 520px; height: 520px; top: -160px; left: -140px; }
+.blob-2 { width: 420px; height: 420px; bottom: -140px; right: -100px; animation-delay: -5s; }
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0); }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(90deg) scale(1.1); }
+}
+
+/* Giant outlined flavour word behind everything */
+.big-bg-text {
+  position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+  font-family: 'Fredoka', sans-serif; font-weight: 700; white-space: nowrap;
+  font-size: clamp(6rem, 22vw, 21rem); line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .2);
+  pointer-events: none; transition: opacity .3s;
+}
+
+/* Floating fruit emojis that drift upwards */
+.floaters { position: absolute; inset: 0; pointer-events: none; }
+.floaters span { position: absolute; bottom: -80px; opacity: .55; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0); }
+  to { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* Text side */
+.hero-text { text-shadow: 0 3px 14px rgba(0, 0, 0, .2); }
+.flavour-count {
+  display: inline-block; background: rgba(255, 255, 255, .25); border-radius: 50px;
+  padding: 6px 18px; font-weight: 600; backdrop-filter: blur(6px); margin-bottom: 10px;
+}
+.flavour-name { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1; margin: 8px 0 12px; }
+.flavour-name .word { display: inline-block; white-space: nowrap; }
+.flavour-name .ch { display: inline-block; animation: letterIn .7s cubic-bezier(.2, 1.3, .3, 1) both; }
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(70px) rotate(14deg) scale(.4); }
+  to { opacity: 1; transform: none; }
+}
+.flavour-tagline { font-size: 1.25rem; font-weight: 300; animation: fadeUp .8s .3s both; }
+.hero-price { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 600; animation: fadeUp .8s .45s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.hero-btn { border-radius: 50px; font-weight: 600; padding: 12px 28px; text-shadow: none; }
+.btn-light.hero-btn { color: var(--ink); }
+
+/* Dots + arrows */
+.dots { display: flex; gap: 10px; }
+.dot {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff;
+  background: transparent; padding: 0; transition: all .3s;
+}
+.dot.active { background: #fff; transform: scale(1.35); }
+.arrow-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: rgba(255,255,255,.15);
+  color: #fff; font-size: 1.1rem; transition: all .25s;
+}
+.arrow-btn:hover { background: #fff; color: var(--ink); transform: scale(1.1); }
+
+/* ---- The glass ---- */
+.glass-stage { position: relative; width: min(400px, 82vw); margin: 0 auto; }
+.glass-wrap { position: relative; transform-origin: 50% 100%; }
+/* "pop" = the glass pops up every time the flavour changes */
+.glass-wrap.pop { animation: popUp .85s cubic-bezier(.25, 1.5, .4, 1) both; }
+@keyframes popUp {
+  0% { transform: translateY(120px) scale(.2) rotate(-14deg); opacity: 0; }
+  60% { transform: translateY(-14px) scale(1.07) rotate(3deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.glass-float { position: relative; animation: floatIdle 4.5s ease-in-out infinite; }
+@keyframes floatIdle { 50% { transform: translateY(-14px) rotate(1.5deg); } }
+.glass-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 25px 30px rgba(0, 0, 0, .25)); overflow: visible; }
+
+/* Garnish (fruit emoji on the rim) */
+.garnish { position: absolute; top: 5%; left: 4%; font-size: clamp(3rem, 9vw, 4.8rem); z-index: 3; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); }
+.glass-wrap.pop .garnish { animation: garnishIn 1s .35s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes garnishIn { from { transform: scale(0) rotate(-200deg); } to { transform: none; } }
+
+/* Juice colours come from the CSS variables */
+.juice-main { fill: var(--juice); }
+.juice-light { fill: var(--juice); opacity: .55; filter: brightness(1.35); }
+.straw-body { fill: var(--juice2); }
+.ice { fill: rgba(255, 255, 255, .38); stroke: rgba(255, 255, 255, .85); stroke-width: 2; }
+.bubble { fill: rgba(255, 255, 255, .55); animation: rise var(--t, 3s) ease-in infinite; }
+
+/* Wave: a long wavy path slides sideways forever */
+.wave { animation: waveMove 5s linear infinite; }
+.wave-back { animation-duration: 7s; animation-direction: reverse; }
+@keyframes waveMove { to { transform: translateX(-300px); } }
+
+/* Bubbles rise inside the juice */
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--x, 0), -170px); opacity: 0; }
+}
+
+/* Juice fills the glass when the glass pops */
+.glass-wrap.pop .juice-fill { animation: fillUp 1.2s .1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes fillUp { from { transform: translateY(300px); } to { transform: translateY(0); } }
+
+/* Ice cubes drop in, then keep bobbing */
+.glass-wrap.pop .ice-drop { animation: iceDrop .8s var(--d) cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes iceDrop { from { transform: translateY(-260px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ice-bob { animation: bob var(--b, 3.5s) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bob { 50% { transform: translateY(-9px) rotate(5deg); } }
+
+/* Burst particles that fly out of the glass on every click */
+.burst { position: absolute; left: 50%; top: 55%; font-size: 2rem; pointer-events: none; animation: burst 1.1s ease-out forwards; z-index: 4; }
+@keyframes burst {
+  from { transform: translate(-50%, -50%) scale(.3); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); opacity: 0; }
+}
+
+/* Click ripple */
+.ripple { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(255, 255, 255, .35); pointer-events: none; animation: ripple .9s ease-out forwards; }
+@keyframes ripple { to { transform: scale(60); opacity: 0; } }
+
+.tap-hint { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font-size: .9rem; opacity: .85; animation: pulse 2s infinite; pointer-events: none; }
+@keyframes pulse { 50% { opacity: .35; transform: translateY(-4px); } }
+
+/* ---------- 4. ABOUT ---------- */
+.about { background: var(--cream); }
+.about-visual { position: relative; width: min(380px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.about-center {
+  position: absolute; inset: 22%; border-radius: 50%; background: linear-gradient(135deg, #ff7e5f, #ff3e7f);
+  color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Fredoka', sans-serif; font-size: 2.8rem; font-weight: 700; box-shadow: 0 20px 40px rgba(255, 62, 127, .35);
+}
+.about-center small { font-size: .85rem; font-weight: 400; }
+.fruit { position: absolute; font-size: 2.6rem; animation: orbit 14s linear infinite; left: 50%; top: 50%; margin: -1.3rem; }
+/* each fruit starts at a different angle with a negative delay */
+.f1 { animation-delay: 0s; } .f2 { animation-delay: -2s; } .f3 { animation-delay: -4s; } .f4 { animation-delay: -6s; }
+.f5 { animation-delay: -8s; } .f6 { animation-delay: -10s; } .f7 { animation-delay: -12s; }
+@keyframes orbit {
+  from { transform: rotate(0) translateX(min(150px, 38vw)) rotate(0); }
+  to { transform: rotate(360deg) translateX(min(150px, 38vw)) rotate(-360deg); }
+}
+.feature { background: #fff; border-radius: 18px; padding: 20px; text-align: center; height: 100%; box-shadow: 0 8px 24px rgba(0, 0, 0, .06); transition: transform .3s; }
+.feature:hover { transform: translateY(-6px); }
+.feature i { font-size: 2rem; color: var(--accent); }
+.feature h6 { font-weight: 600; margin: 8px 0 2px; }
+.feature p { margin: 0; font-size: .85rem; color: #777; }
+.stat-num { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--accent); }
+
+/* ---------- 5. MENU / PRICE CARDS ---------- */
+.menu { background: #fff; }
+.juice-card { border: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .08); transition: transform .35s, box-shadow .35s; height: 100%; }
+.juice-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 25px 45px rgba(0, 0, 0, .18); }
+.card-top {
+  height: 170px; display: flex; align-items: center; justify-content: center; position: relative;
+  font-size: 5rem; background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+.card-top .emoji { transition: transform .5s; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); }
+.juice-card:hover .emoji { transform: scale(1.25) rotate(-12deg); }
+.price-tag { position: absolute; top: 14px; right: 14px; background: #fff; color: var(--ink); font-weight: 700; border-radius: 50px; padding: 4px 14px; font-size: .95rem; }
+.juice-card .card-body { padding: 20px; }
+.juice-card h5 { font-weight: 700; }
+.stars { color: #ffb400; font-size: .85rem; }
+.card-btn { border-radius: 50px; font-weight: 600; width: 100%; color: #fff; border: 0; padding: 10px; background: linear-gradient(135deg, var(--c1), var(--c2)); transition: transform .2s, filter .2s; }
+.card-btn:hover { color: #fff; filter: brightness(1.1); transform: scale(1.03); }
+.card-btn:active { transform: scale(.95); }
+
+/* ---------- 6. CART, MODAL, FOOTER ---------- */
+.offcanvas { border-radius: 24px 0 0 24px; }
+.offcanvas-title { color: var(--ink) !important; }
+.cart-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee; animation: fadeUp .4s both; }
+.cart-emoji { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+.qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #ddd; background: #fff; line-height: 1; padding: 0; }
+.qty-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cart-empty { text-align: center; color: #999; padding: 50px 0; font-size: 1.1rem; }
+.cart-empty i { font-size: 3.5rem; display: block; }
+
+.modal-content { border-radius: 24px; border: 0; }
+.modal-title { color: var(--ink); }
+.summary-box { background: var(--cream); border-radius: 18px; padding: 18px; }
+.summary-line { display: flex; justify-content: space-between; font-size: .9rem; padding: 3px 0; }
+.success-icon { width: 90px; height: 90px; margin: 10px auto 0; border-radius: 50%; background: #2ecc71; color: #fff; font-size: 3rem; display: flex; align-items: center; justify-content: center; animation: popUp .7s both; }
+
+.footer { background: var(--ink); color: #fff; padding: 50px 0 30px; }
+.footer .brand { font-size: 2rem; }
+
+@media (max-width: 575px) {
+  .section { padding: 70px 0; }
+  .hero { padding-top: 90px; }
+  .big-bg-text { bottom: 8%; }
+}
